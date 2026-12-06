@@ -9,5 +9,5 @@ authors:
 version: 0.1.0
 date-released: 2026-12-06
 license: MIT
-# doi: 10.5281/zenodo.XXXXXXX   (add after the first GitHub release)
-# repository-code: https://github.com/<user>/ALS-variant-disorder-map
+doi: 10.5281/zenodo.24884170
+repository-code: "https://github.com/Whanggu/ALS-variant-disorder-map"
