@@ -25,7 +25,7 @@ INK = "#191919"
 SOFT = "#bdbdbd"
 plt.rcParams.update({"font.size": 8, "axes.edgecolor": SOFT, "axes.labelcolor": INK, "xtick.color": TRACK,
                      "ytick.color": TRACK, "axes.spines.top": False, "axes.spines.right": False,
-                     "font.family": "DejaVu Sans", "savefig.dpi": 300})
+                     "font.family": "DejaVu Sans", "savefig.dpi": 600})
 
 
 SHORT = {"RNA recognition motif": "RRM", "Zn-finger in Ran binding protein and others": "ZnF",
@@ -33,6 +33,9 @@ SHORT = {"RNA recognition motif": "RRM", "Zn-finger in Ran binding protein and o
          "TAR DNA-binding protein 43, N-terminal domain": "TDP-43 NTD", "AAA+ lid domain": "lid",
          "ATPase family associated with various cellular activities (AAA)": "AAA ATPase",
          "Cell division protein 48 (CDC48), N-terminal domain": "N", "Cell division protein 48 (CDC48), domain 2": "N2"}
+
+
+MOTIFS = {"FUS": [(508, 526, "PY-NLS")]}
 
 
 def short_name(n: str) -> str:
@@ -43,8 +46,8 @@ def lollipop(g: str, df: pd.DataFrame, rf: pd.DataFrame, dom: pd.DataFrame) -> N
     d = df[df.gene == g]
     r = rf[rf.gene == g]
     L = len(r)
-    fig, axes = plt.subplots(4, 1, figsize=(7.2, 4.6), sharex=True,
-                             gridspec_kw={"height_ratios": [3.2, 1, 1, 1.1], "hspace": 0.12})
+    fig, axes = plt.subplots(3, 1, figsize=(7.2, 2.05), sharex=True,
+                             gridspec_kw={"height_ratios": [2.4, 1.0, 1.05], "hspace": 0.18})
     ax = axes[0]
     for lab, sign, col, name in [(1, 1, CASE, "ClinVar P/LP"), (0, -1, POP, "gnomAD population")]:
         cnt = d[d.case == lab].protein_pos.value_counts().sort_index()
@@ -52,30 +55,26 @@ def lollipop(g: str, df: pd.DataFrame, rf: pd.DataFrame, dom: pd.DataFrame) -> N
         ax.scatter(cnt.index, sign * cnt.values, s=9, color=col, edgecolor="white", linewidth=0.5, zorder=3,
                    label=f"{name} (n = {int((d.case == lab).sum())})")
     ax.axhline(0, color=SOFT, lw=0.8)
-    ax.set_ylabel("variants\nper residue")
+    ax.set_ylabel("variants per\nresidue", fontsize=7)
     top = max(1, ax.get_ylim()[1]); bot = min(-1, ax.get_ylim()[0])
     ax.set_ylim(bot * 1.1, top * 1.1)
-    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{abs(int(v))}"))
-    ax.legend(loc="lower right", bbox_to_anchor=(1, 1.0), frameon=False, ncol=2, fontsize=7, handletextpad=0.3,
+    ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True, nbins=4))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{abs(int(round(v)))}"))
+    ax.legend(loc="lower right", bbox_to_anchor=(1, 1.0), frameon=False, ncol=2, fontsize=7.5, handletextpad=0.3,
               borderaxespad=0.2)
     ax.set_title(f"{g} ({GENES[g]['uniprot']}, {L} aa)", loc="left", fontsize=9, color=INK)
 
-    ax = axes[1]
-    ax.fill_between(r.residue, r.plddt, color=TRACK, alpha=0.25, lw=0)
-    ax.plot(r.residue, r.plddt, color=TRACK, lw=1)
-    ax.axhline(70, color=SOFT, lw=0.6, ls="--"); ax.axhline(50, color=SOFT, lw=0.6, ls=":")
-    ax.set_ylim(0, 100); ax.set_yticks([0, 50, 70, 100]); ax.set_ylabel("pLDDT")
+    ax = axes[1]   # both disorder-related scores on one 0-1 track
+    ax.fill_between(r.residue, r.plddt / 100, color=TRACK, alpha=0.25, lw=0)
+    ax.plot(r.residue, r.plddt / 100, color=TRACK, lw=0.9, label="AlphaFold pLDDT / 100")
+    ax.plot(r.residue, r.iupred3_long, color=INK, lw=0.8, ls=(0, (3, 1.5)), label="IUPred3 long")
+    ax.axhline(0.7, color=SOFT, lw=0.5, ls=":"); ax.axhline(0.5, color=SOFT, lw=0.5, ls=":")
+    ax.set_ylim(0, 1.02); ax.set_yticks([0, 0.5, 1]); ax.set_ylabel("score", fontsize=7)
 
     ax = axes[2]
-    ax.fill_between(r.residue, r.iupred3_long, color=TRACK, alpha=0.25, lw=0)
-    ax.plot(r.residue, r.iupred3_long, color=TRACK, lw=1)
-    ax.axhline(0.5, color=SOFT, lw=0.6, ls="--")
-    ax.set_ylim(0, 1); ax.set_yticks([0, 0.5, 1]); ax.set_ylabel("IUPred3")
-
-    ax = axes[3]
     rows = [("Pfam", dom[(dom.gene == g) & (dom.source == "InterPro:pfam")]),
-            ("GlobPlot\nweak linkage", dom[(dom.gene == g) & (dom.type == "disorder (weak linkage)")]),
-            ("UniProt\ndisordered", dom[(dom.gene == g) & (dom.source == "UniProt") & (dom.name == "Disordered")])]
+            ("GlobPlot WL", dom[(dom.gene == g) & (dom.type == "disorder (weak linkage)")]),
+            ("UniProt disorder", dom[(dom.gene == g) & (dom.source == "UniProt") & (dom.name == "Disordered")])]
     for yi, (name, dd) in enumerate(rows):
         y = len(rows) - 1 - yi
         ax.add_patch(plt.Rectangle((1, y - 0.04), L - 1, 0.08, color=SOFT, lw=0))
@@ -85,17 +84,22 @@ def lollipop(g: str, df: pd.DataFrame, rf: pd.DataFrame, dom: pd.DataFrame) -> N
             if key in seen:
                 continue
             seen.add(key)
-            ax.add_patch(plt.Rectangle((f.start, y - 0.3), f.end - f.start + 1, 0.6, color=TRACK if yi else INK,
+            ax.add_patch(plt.Rectangle((f.start, y - 0.42), f.end - f.start + 1, 0.84, color=TRACK if yi else INK,
                                        alpha=0.85 if yi == 0 else 0.55, lw=0))
             if yi == 0:
                 label = short_name(str(f["name"]))
                 width_in = (f.end - f.start + 1) / L * 6.3   # approximate box width in inches
-                if len(label) * 0.05 < width_in:
+                if len(label) * 0.065 < width_in:
                     ax.text((f.start + f.end) / 2, y, label, ha="center", va="center", fontsize=6, color="white")
-    ax.set_yticks(range(len(rows))); ax.set_yticklabels([n for n, _ in rows][::-1], fontsize=6)
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([n for n, _ in rows][::-1], fontsize=7)
     ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.set_xlim(0, L + 1)
-    ax.set_xlabel("residue")
+    ax.set_xlabel("residue", fontsize=7, labelpad=1)
+    for a, b, lab in MOTIFS.get(g, []):   # named functional motifs, shaded on every track
+        for k, axk in enumerate(axes):
+            axk.axvspan(a - 0.5, b + 0.5, color=CASE, alpha=0.10, lw=0, zorder=0)
+        axes[0].text(a - 4, 0.93, lab + " (" + str(a) + "–" + str(b) + ")", transform=axes[0].get_xaxis_transform(), ha="right", va="top",
+                     fontsize=7.5, color=CASE, fontweight="bold")
     for ext in ("png", "pdf"):
         fig.savefig(RES / f"Fig1_lollipop_{g}.{ext}", bbox_inches="tight")
     plt.close(fig)
@@ -106,7 +110,7 @@ def forest(t1: pd.DataFrame, t2: pd.DataFrame, t2p: pd.DataFrame, t2b: pd.DataFr
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6), sharey=True)
     genes = list(GENES)
     panels = [
-        ("A  Ordered residue (pLDDT >= 70), Fisher OR",
+        ("A  Residue with pLDDT >= 70, Fisher OR",
          t1[t1.test.str.startswith("7.1 ordered")].set_index("gene")),
         ("B  OR per 10 pLDDT units, logistic\n    (Firth for SOD1 and FUS)",
          pd.concat([t2[(t2.term == "plddt10") & t2.gene.isin(["TARDBP", "VCP"])],
@@ -120,9 +124,8 @@ def forest(t1: pd.DataFrame, t2: pd.DataFrame, t2p: pd.DataFrame, t2b: pd.DataFr
                 continue
             o, lo, hi = t.loc[g, ["OR", "CI_low", "CI_high"]]
             if o > XMAX * 10:  # quasi-separation: estimate far off any readable scale
-                ax.text(1, y, "off scale (see table)", ha="center", va="center", fontsize=7, color=TRACK)
-                ax.text(1.03, y, f"{o:.3g} ({lo:.3g}-{hi:.3g})\nper 1 unit: {o**0.1:.2f} ({lo**0.1:.2f}-{hi**0.1:.2f})",
-                        transform=ax.get_yaxis_transform(), fontsize=6.5, va="center", color=INK)
+                ax.text(1, y, "not interpretable: quasi-separation\nwithin a narrow pLDDT range (see legend)",
+                        ha="center", va="center", fontsize=7, color=TRACK)
                 continue
             hi_c = min(hi, XMAX); lo_c = max(lo, XMIN)
             ax.hlines(y, lo_c, hi_c, color=INK, lw=1)
