@@ -4,7 +4,7 @@ Working title: *Where do disease-causing missense variants fall in ALS genes? Te
 
 Author: Jong Seok Bae (Department of Neurology, Kangdong Sacred Heart Hospital, Hallym University)
 
-Status: in progress. The analysis plan is in `prereg/analysis_plan.md` and will be time-stamped (OSF or Zenodo) before the main tests are run.
+Status: manuscript submitted to the Journal of the Neurological Sciences. The analysis plan is in `prereg/analysis_plan.md`; it was frozen as git tag `prereg-v1` before the main tests were run. Version 0.1.0 is archived at Zenodo: [doi:10.5281/zenodo.24884170](https://doi.org/10.5281/zenodo.24884170).
 
 ## Question
 
@@ -46,7 +46,7 @@ ClinVar classifications are not for clinical use.
 
 ## Citation
 
-See `CITATION.cff`. A Zenodo DOI will be added at the first GitHub release.
+See `CITATION.cff`. Zenodo DOI for v0.1.0: [10.5281/zenodo.24884170](https://doi.org/10.5281/zenodo.24884170).
 
 ## Licence
 
