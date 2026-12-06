@@ -1,0 +1,163 @@
+gene	uniprot	source	type	name	accession	start	end
+SOD1	P00441	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		11	16
+SOD1	P00441	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		24	31
+SOD1	P00441	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		51	79
+SOD1	P00441	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		85	91
+SOD1	P00441	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		125	143
+SOD1	P00441	UniProt	Binding site	Cu cation		47	47
+SOD1	P00441	UniProt	Binding site	Cu cation		49	49
+SOD1	P00441	UniProt	Binding site	Cu cation		64	64
+SOD1	P00441	UniProt	Binding site	Zn(2+)		64	64
+SOD1	P00441	UniProt	Binding site	Zn(2+)		72	72
+SOD1	P00441	UniProt	Binding site	Zn(2+)		81	81
+SOD1	P00441	UniProt	Binding site	Zn(2+)		84	84
+SOD1	P00441	UniProt	Binding site	Cu cation		121	121
+SOD1	P00441	InterPro:interpro	domain	Superoxide dismutase, copper/zinc binding domain	IPR001424	3	151
+SOD1	P00441	InterPro:interpro	binding_site	Superoxide dismutase, copper/zinc, binding site	IPR018152	45	55
+SOD1	P00441	InterPro:interpro	binding_site	Superoxide dismutase, copper/zinc, binding site	IPR018152	139	150
+SOD1	P00441	InterPro:interpro	family	Superoxide dismutase (Cu/Zn)/superoxide dismutase copper chaperone	IPR024134	2	152
+SOD1	P00441	InterPro:interpro	homologous_superfamily	Superoxide dismutase-like, copper/zinc binding domain superfamily	IPR036423	2	154
+SOD1	P00441	InterPro:pfam	domain	Copper/zinc superoxide dismutase (SODC)	PF00080	15	150
+SOD1	P00441	InterPro:cdd	domain	Cu-Zn_Superoxide_Dismutase	cd00305	3	147
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		7	25
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		34	42
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		63	68
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		78	83
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		140	147
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		172	185
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		260	266
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		274	315
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		344	358
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		364	412
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	GlobDom	GlobPlot globular domain		26	171
+TARDBP	Q13148	GlobPlot 2.3 port (order 4)	GlobDom	GlobPlot globular domain		186	273
+TARDBP	Q13148	UniProt	Domain	RRM 1		104	200
+TARDBP	Q13148	UniProt	Domain	RRM 2		191	262
+TARDBP	Q13148	UniProt	Region	Interaction with UBQLN2		216	414
+TARDBP	Q13148	UniProt	Region	Disordered		261	303
+TARDBP	Q13148	UniProt	Region	Disordered		341	373
+TARDBP	Q13148	UniProt	Motif	Nuclear localization signal		82	98
+TARDBP	Q13148	UniProt	Motif	Nuclear export signal		239	250
+TARDBP	Q13148	UniProt	Compositional bias	Basic and acidic residues		261	274
+TARDBP	Q13148	UniProt	Compositional bias	Gly residues		275	303
+TARDBP	Q13148	UniProt	Compositional bias	Low complexity		342	358
+TARDBP	Q13148	InterPro:interpro	domain	RNA recognition motif domain	IPR000504	104	262
+TARDBP	Q13148	InterPro:interpro	homologous_superfamily	Nucleotide-binding alpha-beta plait domain superfamily	IPR012677	90	188
+TARDBP	Q13148	InterPro:interpro	homologous_superfamily	Nucleotide-binding alpha-beta plait domain superfamily	IPR012677	189	269
+TARDBP	Q13148	InterPro:interpro	homologous_superfamily	RNA-binding domain superfamily	IPR035979	106	182
+TARDBP	Q13148	InterPro:interpro	homologous_superfamily	RNA-binding domain superfamily	IPR035979	181	293
+TARDBP	Q13148	InterPro:interpro	domain	TAR DNA-binding protein 43, N-terminal	IPR041105	4	77
+TARDBP	Q13148	InterPro:interpro	domain	TAR DNA-binding protein 43, C-terminal	IPR049124	262	371
+TARDBP	Q13148	InterPro:pfam	domain	RNA recognition motif	PF00076	106	164
+TARDBP	Q13148	InterPro:pfam	domain	RNA recognition motif	PF00076	193	241
+TARDBP	Q13148	InterPro:pfam	domain	TAR DNA-binding protein 43, N-terminal domain	PF18694	4	77
+TARDBP	Q13148	InterPro:pfam	disordered	TAR DNA-binding protein 43, C-terminal	PF20910	262	371
+TARDBP	Q13148	InterPro:smart	domain	RNA recognition motif	SM00360	105	176
+TARDBP	Q13148	InterPro:smart	domain	RNA recognition motif	SM00360	192	258
+TARDBP	Q13148	InterPro:cdd	domain	RNA recognition motif 1 (RRM1) found in TAR DNA-binding protein 43 (TDP-43) and similar proteins	cd12321	105	178
+TARDBP	Q13148	InterPro:cdd	domain	RNA recognition motif 2 (RRM2) found in TAR DNA-binding protein 43 (TDP-43) and similar proteins	cd12322	191	261
+TARDBP	Q13148	InterPro:cdd	domain	N-terminal domain of transactive response DNA-binding protein 43	cd19609	4	77
+TARDBP	Q13148	gnomAD v2 RMC	regional missense constraint	obs/exp 0.04		1	70
+TARDBP	Q13148	gnomAD v2 RMC	regional missense constraint	obs/exp 0.44		70	139
+TARDBP	Q13148	gnomAD v2 RMC	regional missense constraint	obs/exp 0.06		139	256
+TARDBP	Q13148	gnomAD v2 RMC	regional missense constraint	obs/exp 0.59		257	414
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		2	6
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		15	140
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		147	157
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		161	284
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		314	320
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		339	347
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		356	363
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		374	435
+FUS	P35637	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		447	514
+FUS	P35637	GlobPlot 2.3 port (order 4)	GlobDom	GlobPlot globular domain		285	373
+FUS	P35637	UniProt	Domain	RRM		285	371
+FUS	P35637	UniProt	Zinc finger	RanBP2-type		422	453
+FUS	P35637	UniProt	Region	Disordered		1	286
+FUS	P35637	UniProt	Region	Disordered		375	424
+FUS	P35637	UniProt	Region	Disordered		444	526
+FUS	P35637	UniProt	Compositional bias	Polar residues		1	14
+FUS	P35637	UniProt	Compositional bias	Low complexity		17	75
+FUS	P35637	UniProt	Compositional bias	Low complexity		83	164
+FUS	P35637	UniProt	Compositional bias	Gly residues		165	177
+FUS	P35637	UniProt	Compositional bias	Gly residues		186	209
+FUS	P35637	UniProt	Compositional bias	Gly residues		217	232
+FUS	P35637	UniProt	Compositional bias	Gly residues		244	259
+FUS	P35637	UniProt	Compositional bias	Gly residues		377	421
+FUS	P35637	UniProt	Compositional bias	Gly residues		454	468
+FUS	P35637	UniProt	Compositional bias	Basic and acidic residues		469	493
+FUS	P35637	UniProt	Compositional bias	Gly residues		494	508
+FUS	P35637	UniProt	Compositional bias	Basic and acidic residues		511	526
+FUS	P35637	UniProt	Site	Breakpoint for translocation to form chimeric FUS/ATF1 protein		175	175
+FUS	P35637	UniProt	Site	Breakpoint for translocation to form FUS/TLS-CHOP oncogene		266	267
+FUS	P35637	InterPro:interpro	domain	RNA recognition motif domain	IPR000504	285	371
+FUS	P35637	InterPro:interpro	domain	Zinc finger, RanBP2-type	IPR001876	422	453
+FUS	P35637	InterPro:interpro	homologous_superfamily	Nucleotide-binding alpha-beta plait domain superfamily	IPR012677	267	390
+FUS	P35637	InterPro:interpro	family	TAF15/EWS/TLS family	IPR034870	259	526
+FUS	P35637	InterPro:interpro	homologous_superfamily	RNA-binding domain superfamily	IPR035979	273	386
+FUS	P35637	InterPro:interpro	homologous_superfamily	Zinc finger, RanBP2-type superfamily	IPR036443	415	454
+FUS	P35637	InterPro:pfam	domain	RNA recognition motif	PF00076	287	365
+FUS	P35637	InterPro:pfam	domain	Zn-finger in Ran binding protein and others	PF00641	422	453
+FUS	P35637	InterPro:smart	domain	RNA recognition motif	SM00360	286	367
+FUS	P35637	InterPro:smart	domain	Zinc finger domain	SM00547	424	450
+FUS	P35637	InterPro:cdd	domain	RNA recognition motif (RRM) found in vertebrate fused in Ewing's sarcoma protein (FUS), TATA-binding protein-associated factor 15 (TAF15) and similar proteins	cd12535	283	368
+FUS	P35637	gnomAD v2 RMC	regional missense constraint	obs/exp 0.85		1	234
+FUS	P35637	gnomAD v2 RMC	regional missense constraint	obs/exp 0.64		234	280
+FUS	P35637	gnomAD v2 RMC	regional missense constraint	obs/exp 0.12		281	374
+FUS	P35637	gnomAD v2 RMC	regional missense constraint	obs/exp 0.68		374	526
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		2	11
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		74	79
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		102	109
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		167	174
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		202	208
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		234	251
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		348	354
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		370	374
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		403	407
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		458	462
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		506	524
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		586	596
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		623	628
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		679	685
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		726	730
+VCP	P55072	GlobPlot 2.3 port (order 4)	disorder (weak linkage)	GlobPlot disorder		767	806
+VCP	P55072	GlobPlot 2.3 port (order 4)	GlobDom	GlobPlot globular domain		1	233
+VCP	P55072	GlobPlot 2.3 port (order 4)	GlobDom	GlobPlot globular domain		252	505
+VCP	P55072	GlobPlot 2.3 port (order 4)	GlobDom	GlobPlot globular domain		525	766
+VCP	P55072	UniProt	Region	Disordered		708	727
+VCP	P55072	UniProt	Region	Disordered		768	806
+VCP	P55072	UniProt	Region	Interaction with UBXN6		797	806
+VCP	P55072	UniProt	Motif	PIM motif		802	806
+VCP	P55072	UniProt	Compositional bias	Gly residues		777	793
+VCP	P55072	UniProt	Binding site	ATP		247	253
+VCP	P55072	UniProt	Binding site	ATP		348	348
+VCP	P55072	UniProt	Binding site	ATP		384	384
+VCP	P55072	UniProt	Binding site	ATP		521	526
+VCP	P55072	InterPro:interpro	domain	CDC48, N-terminal subdomain	IPR003338	25	108
+VCP	P55072	InterPro:interpro	domain	AAA+ ATPase domain	IPR003593	237	373
+VCP	P55072	InterPro:interpro	domain	AAA+ ATPase domain	IPR003593	510	649
+VCP	P55072	InterPro:interpro	domain	ATPase, AAA-type, core	IPR003959	241	370
+VCP	P55072	InterPro:interpro	domain	ATPase, AAA-type, core	IPR003959	514	647
+VCP	P55072	InterPro:interpro	conserved_site	ATPase, AAA-type, conserved site	IPR003960	341	359
+VCP	P55072	InterPro:interpro	conserved_site	ATPase, AAA-type, conserved site	IPR003960	617	635
+VCP	P55072	InterPro:interpro	domain	CDC48, domain 2	IPR004201	125	191
+VCP	P55072	InterPro:interpro	family	AAA ATPase, CDC48 family	IPR005938	26	763
+VCP	P55072	InterPro:interpro	homologous_superfamily	Aspartate decarboxylase-like domain superfamily	IPR009010	22	105
+VCP	P55072	InterPro:interpro	homologous_superfamily	P-loop containing nucleoside triphosphate hydrolase	IPR027417	200	462
+VCP	P55072	InterPro:interpro	homologous_superfamily	P-loop containing nucleoside triphosphate hydrolase	IPR027417	464	761
+VCP	P55072	InterPro:interpro	homologous_superfamily	CDC48 domain 2-like superfamily	IPR029067	107	198
+VCP	P55072	InterPro:interpro	domain	AAA ATPase, AAA+ lid domain	IPR041569	393	434
+VCP	P55072	InterPro:interpro	domain	AAA ATPase, AAA+ lid domain	IPR041569	669	708
+VCP	P55072	InterPro:interpro	family	AAA ATPase domain-containing protein	IPR050168	38	764
+VCP	P55072	InterPro:pfam	domain	ATPase family associated with various cellular activities (AAA)	PF00004	241	370
+VCP	P55072	InterPro:pfam	domain	ATPase family associated with various cellular activities (AAA)	PF00004	514	647
+VCP	P55072	InterPro:pfam	domain	Cell division protein 48 (CDC48), N-terminal domain	PF02359	25	106
+VCP	P55072	InterPro:pfam	domain	Cell division protein 48 (CDC48), domain 2	PF02933	126	190
+VCP	P55072	InterPro:pfam	domain	AAA+ lid domain	PF17862	393	434
+VCP	P55072	InterPro:pfam	domain	AAA+ lid domain	PF17862	669	708
+VCP	P55072	InterPro:smart	domain	ATPases associated with a variety of cellular activities	SM00382	237	373
+VCP	P55072	InterPro:smart	domain	ATPases associated with a variety of cellular activities	SM00382	510	649
+VCP	P55072	InterPro:smart	domain	Cell division protein 48 (CDC48) domain 2	SM01072	125	191
+VCP	P55072	InterPro:smart	domain	Cell division protein 48 (CDC48) N-terminal domain	SM01073	25	108
+VCP	P55072	InterPro:cdd	domain	first of two ATPase domains of CDC48 and similar ATPase domains	cd19519	205	370
+VCP	P55072	InterPro:cdd	domain	second of two ATPase domains of CDC48 and similar ATPase domains	cd19528	485	645

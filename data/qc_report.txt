@@ -1,0 +1,26 @@
+SOD1: IUPred3 sequence == UniProt: True; residues with IUPred3 long > 0.5: 53
+SOD1: GlobPlot (order 4) disorder: 11-16, 24-31, 51-79, 85-91, 125-143; GlobDoms: none
+SOD1: GlobPlot (order 2) disorder: 49-90, 126-142; GlobDoms: none
+SOD1 P00441: UniProt length 154; AlphaFold AF-P00441-F1 v6 covers 1-154; AF sequence == UniProt: True; pLDDT residues: 154
+TARDBP: IUPred3 sequence == UniProt: True; residues with IUPred3 long > 0.5: 128
+TARDBP: GlobPlot (order 4) disorder: 7-25, 34-42, 63-68, 78-83, 140-147, 172-185, 260-266, 274-315, 344-358, 364-412; GlobDoms: 26-171, 186-273
+TARDBP: GlobPlot (order 2) disorder: 14-21, 173-183, 265-315, 341-412; GlobDoms: 2-266
+TARDBP Q13148: UniProt length 414; AlphaFold AF-Q13148-F1 v6 covers 1-414; AF sequence == UniProt: True; pLDDT residues: 414
+FUS: IUPred3 sequence == UniProt: True; residues with IUPred3 long > 0.5: 495
+FUS: GlobPlot (order 4) disorder: 2-6, 15-140, 147-157, 161-284, 314-320, 339-347, 356-363, 374-435, 447-514; GlobDoms: 285-373
+FUS: GlobPlot (order 2) disorder: 2-6, 14-286, 336-348, 357-362, 373-438, 444-519; GlobDoms: 287-372
+FUS P35637: UniProt length 526; AlphaFold AF-P35637-F1 v6 covers 1-526; AF sequence == UniProt: True; pLDDT residues: 526
+VCP: IUPred3 sequence == UniProt: True; residues with IUPred3 long > 0.5: 98
+VCP: GlobPlot (order 4) disorder: 2-11, 74-79, 102-109, 167-174, 202-208, 234-251, 348-354, 370-374, 403-407, 458-462, 506-524, 586-596, 623-628, 679-685, 726-730, 767-806; GlobDoms: 1-233, 252-505, 525-766
+VCP: GlobPlot (order 2) disorder: 2-10, 238-250, 503-524, 584-596, 767-806; GlobDoms: 1-502, 525-766
+VCP P55072: UniProt length 806; AlphaFold AF-P55072-F1 v6 covers 1-806; AF sequence == UniProt: True; pLDDT residues: 806
+clinvar_missense.tsv: 830 single-residue missense rows; 0 with VEP ref aa != UniProt residue
+gnomad_missense.tsv: 1439 single-residue missense rows; 0 with VEP ref aa != UniProt residue
+
+Residues by pLDDT class (<50 disordered, 50-70 low, >=70 ordered) and other disorder labels:
+        length  mean_plddt  ordered  low  disordered  uniprot_disordered  iupred3_disordered  globplot_weak_linkage
+gene                                                                                                               
+FUS        526        53.6      122   46         358                 419                 495                    420
+SOD1       154        97.9      154    0           0                   0                  53                     69
+TARDBP     414        65.2      217   41         156                  76                 128                    175
+VCP        806        82.6      690   58          58                  59                  98                    167

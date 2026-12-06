@@ -1,0 +1,5 @@
+gene	clinvar_missense	clinvar_PLP	clinvar_PLP_ge1star	clinvar_VUS	clinvar_BLB	clinvar_conflicting	clinvar_other	clinvar_PLP_unique_residues	gnomad_missense_all	gnomad_missense_pass_ac_gt0	population_set	population_set_af_lt_1e-4	gnomad_also_clinvar_PLP
+SOD1	195	122	114	55	0	18	0	68	161	144	117	116	29
+TARDBP	117	24	20	80	1	11	1	20	269	221	210	209	11
+FUS	212	23	21	161	7	21	0	14	590	557	552	549	7
+VCP	308	49	47	243	2	14	0	36	419	377	365	362	12

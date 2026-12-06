@@ -2,9 +2,9 @@
 
 Study: Protein disorder and the location of pathogenic missense variants in ALS genes
 Author: Jong Seok Bae
-Version: 0.1 (draft, 2026-12-06). To be frozen and time-stamped on OSF or Zenodo before step 4 (main tests) is run.
+Version: 1.0 (frozen 2026-12-06 as git tag `prereg-v1` in the project repository, before step 4 (main tests) was run). An OSF or Zenodo copy of this same file may be added later.
 
-Status of data at the time of writing: only gene-level feasibility counts (ClinVar class counts and gnomAD constraint per gene) have been looked at. No variant-level position, disorder or structure data have been analysed.
+Status of data at the time of freezing: the variant tables (steps 01-02) and per-residue features (step 03) have been built. What has been looked at: variant counts per gene and ClinVar class (data/variant_counts.tsv), quality checks (reference residues, sequence identity), and the number of residues per pLDDT class and per disorder label in each protein (data/qc_report.txt). No variant has been cross-tabulated against pLDDT, disorder or domain, and no test in section 7 or 8 has been run.
 
 ## 1. Background
 
@@ -38,12 +38,27 @@ Variants that are themselves P/LP are removed from the population set. VUS and c
 
 ## 6. Residue features
 
+Variant sets (fixed by scripts 01-02): missense on the MANE Select transcript as called by Ensembl VEP, single-residue changes only. Cases: ClinVar P/LP (Pathogenic, Likely pathogenic, Pathogenic/Likely pathogenic, not conflicting). Population: gnomAD r4 variants with AC > 0 in at least one PASS data type (exomes or genomes), excluding variants that are ClinVar P/LP. The unit of analysis is the variant; several variants can fall on the same residue.
+
+Definitions used in the tests (fixed by script 03):
+
+- pLDDT from AlphaFold DB v6 model of the UniProt canonical sequence (identical to the MANE protein for all four genes).
+- IUPred3 long-disorder score (web API); disordered if > 0.5.
+- GlobPlot "weak linkage" = GlobPlot 2.3 disorder segments, recomputed with a Python 3 port of GlobPipe.py (Russell/Linding scale, web-server settings: smoothing frame 10, DIS join 4, DIS peak 5, DOM join 15, DOM peak 74). The original external Savitzky-Golay binary's polynomial order is not recorded; order 4 is primary and order 2 is a sensitivity analysis.
+- Domain: residue inside any Pfam domain (InterPro API). Binding site: UniProt Binding site or Active site residue.
+
 - pLDDT class: < 50 disordered, 50-70 low, >= 70 ordered
 - Sequence disorder score (IUPred-type); GlobPlot-style "weak linkage" label reproduced where possible
 - Domain membership (SOD1 Cu/Zn site; TDP-43 RRM1/2 and C-terminal domain; FUS LCD, RGG, RRM, ZnF, PY-NLS; VCP N, D1, D2)
 - gnomAD regional missense constraint where available
 
 ## 7. Primary analyses
+
+Amendment before freezing (SOD1): all 154 SOD1 residues have pLDDT >= 70, so the ordered vs not-ordered Fisher test (7.1) cannot be estimated for SOD1. For SOD1 the primary test is the logistic regression on continuous pLDDT (7.2), with Pfam-domain and binding-site membership as additional features; a Fisher test of binding-site membership (P/LP vs population) is reported for SOD1 as a secondary test. The Bonferroni correction for 7.1 stays at 4 genes.
+
+Model specification: per gene, logit(P/LP) = pLDDT/10 + Pfam domain (domain term dropped where all variants fall in a domain). Pooled: logit(P/LP) = gene + pLDDT/10 + gene x pLDDT/10 + Pfam domain; the gene x pLDDT interaction is tested with a likelihood-ratio test. Clustering (7.3) permutes the P/LP label among all case + population variants of the gene. The weak-linkage AUC (7.4) treats the binary label as a predictor of P/LP (AUC = (sensitivity + specificity)/2); the IUPred3 score and 100 - pLDDT are reported as continuous comparators.
+
+Hotspots (descriptive): sliding 15-residue windows; a window is a hotspot if its P/LP count is at least 3 and the one-sided binomial test of P/LP among the variants in the window, against the gene's overall P/LP fraction, has p < 0.01. Sensitivity analysis c repeats 7.1, 7.2 and 7.4 with VUS in place of P/LP as the case set.
 
 1. Fisher's exact test, P/LP vs population, ordered (pLDDT >= 70) vs not, per gene. Odds ratio with 95% CI.
 2. Logistic regression of P/LP status on pLDDT (continuous) and domain, per gene and pooled with gene as covariate.
@@ -59,7 +74,7 @@ Significance: two-sided alpha 0.05; primary per-gene Fisher tests Bonferroni-cor
 a. ClinVar review status >= 1 gold star only
 b. gnomAD allele frequency < 1e-4 only
 c. VUS as a third class
-d. gnomAD non-neuro subset as population reference (to limit ALS carriers)
+d. gnomAD non-neuro subset as population reference (to limit ALS carriers). gnomAD r4 has no non-neuro subset; this requires the v2.1 non_neuro (GRCh37) data and is deferred.
 e. Curated ALS variants (ALSoD) as an additional case set, if licensing allows
 
 ## 9. Outputs
@@ -70,5 +85,7 @@ e. Curated ALS variants (ALSoD) as an additional case set, if licensing allows
 - Hotspot table; AUC table for the weak-linkage label
 
 ## 10. Deviations
+
+Changes made before freezing (version 0.1 to 1.0, 2026-12-06): SOD1 primary test (section 7 amendment); explicit variant-set, feature and model definitions (sections 6 and 7); note that sensitivity analysis d needs gnomAD v2.1.
 
 Any change to this plan after it is frozen will be listed here with the date and reason, and reported in the manuscript.
