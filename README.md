@@ -4,7 +4,7 @@ Working title: *Where do disease-causing missense variants fall in ALS genes? Te
 
 Author: Jong Seok Bae (Department of Neurology, Kangdong Sacred Heart Hospital, Hallym University)
 
-Status: manuscript submitted to the Journal of the Neurological Sciences. The analysis plan is in `prereg/analysis_plan.md`; it was frozen as git tag `prereg-v1` before the main tests were run. Version 0.1.0 is archived at Zenodo: [doi:10.5281/zenodo.24884170](https://doi.org/10.5281/zenodo.24884170).
+Status: manuscript in preparation for the Journal of the Neurological Sciences. The analysis plan is in `prereg/analysis_plan.md`; it was frozen as git tag `prereg-v1` before the main tests were run. Version 0.1.0 is archived at Zenodo: [doi:10.5281/zenodo.24884170](https://doi.org/10.5281/zenodo.24884170).
 
 ## Question
 
