@@ -1,7 +1,7 @@
 """Step 05. Figures.
 
 Input : results/analysis_dataset.tsv, results/T1_fisher_ordered.tsv, results/T2_logistic.tsv,
-        results/T2_pooled_lrt.tsv, data/residue_features.tsv, data/domains.tsv
+        results/T2_pooled_lrt.tsv, results/T2b_firth.tsv, data/residue_features.tsv, data/domains.tsv
 Output: results/Fig1_lollipop_<GENE>.png (and .pdf)  P/LP above the axis, population below,
         with pLDDT, IUPred3 and annotation tracks
         results/Fig2_forest.png (and .pdf)          odds ratios across genes
@@ -101,15 +101,16 @@ def lollipop(g: str, df: pd.DataFrame, rf: pd.DataFrame, dom: pd.DataFrame) -> N
     plt.close(fig)
 
 
-def forest(t1: pd.DataFrame, t2: pd.DataFrame, t2p: pd.DataFrame) -> None:
+def forest(t1: pd.DataFrame, t2: pd.DataFrame, t2p: pd.DataFrame, t2b: pd.DataFrame) -> None:
     XMIN, XMAX = 0.03, 30
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6), sharey=True)
     genes = list(GENES)
     panels = [
         ("A  Ordered residue (pLDDT >= 70), Fisher OR",
          t1[t1.test.str.startswith("7.1 ordered")].set_index("gene")),
-        ("B  OR per 10 pLDDT units, logistic",
-         t2[t2.term == "plddt10"].set_index("gene")),
+        ("B  OR per 10 pLDDT units, logistic\n    (Firth for SOD1 and FUS)",
+         pd.concat([t2[(t2.term == "plddt10") & t2.gene.isin(["TARDBP", "VCP"])],
+                    t2b[(t2b.term == "plddt10") & t2b.gene.isin(["SOD1", "FUS"])]]).set_index("gene")),
     ]
     for ax, (title, t) in zip(axes, panels):
         for i, g in enumerate(genes):
@@ -120,8 +121,8 @@ def forest(t1: pd.DataFrame, t2: pd.DataFrame, t2p: pd.DataFrame) -> None:
             o, lo, hi = t.loc[g, ["OR", "CI_low", "CI_high"]]
             if o > XMAX * 10:  # quasi-separation: estimate far off any readable scale
                 ax.text(1, y, "off scale (see table)", ha="center", va="center", fontsize=7, color=TRACK)
-                ax.text(1.03, y, f"{o:.3g} ({lo:.3g}-{hi:.3g})", transform=ax.get_yaxis_transform(), fontsize=6.5,
-                        va="center", color=INK)
+                ax.text(1.03, y, f"{o:.3g} ({lo:.3g}-{hi:.3g})\nper 1 unit: {o**0.1:.2f} ({lo**0.1:.2f}-{hi**0.1:.2f})",
+                        transform=ax.get_yaxis_transform(), fontsize=6.5, va="center", color=INK)
                 continue
             hi_c = min(hi, XMAX); lo_c = max(lo, XMIN)
             ax.hlines(y, lo_c, hi_c, color=INK, lw=1)
@@ -158,7 +159,7 @@ def main() -> None:
     for g in GENES:
         lollipop(g, df, rf, dom)
     forest(pd.read_csv(RES / "T1_fisher_ordered.tsv", sep="\t"), pd.read_csv(RES / "T2_logistic.tsv", sep="\t"),
-           pd.read_csv(RES / "T2_pooled_lrt.tsv", sep="\t"))
+           pd.read_csv(RES / "T2_pooled_lrt.tsv", sep="\t"), pd.read_csv(RES / "T2b_firth.tsv", sep="\t"))
     print("figures written to results/")
 
 

@@ -5,6 +5,7 @@ Input : data/clinvar_missense.tsv, data/gnomad_missense.tsv, data/residue_featur
 Output: results/analysis_dataset.tsv   one row per case or population variant, with features
         results/T1_fisher_ordered.tsv  7.1 (and SOD1 binding-site secondary test)
         results/T2_logistic.tsv        7.2 per gene; results/T2_pooled_lrt.tsv pooled model
+        results/T2b_firth.tsv          7.2 per gene, Firth penalized likelihood (deviation 1)
         results/T3_clustering.tsv      7.3; results/T3_hotspots.tsv
         results/T4_auc.tsv             7.4 weak-linkage label, IUPred3, 100 - pLDDT
         results/S_sensitivity.tsv      8a-8c
@@ -21,6 +22,7 @@ from scipy import stats
 from sklearn.metrics import roc_auc_score
 
 from _common import DATA, GENES, ROOT
+from _firth import firth
 
 RES = ROOT / "results"
 RES.mkdir(exist_ok=True)
@@ -142,6 +144,23 @@ def t2(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return per_gene, pd.DataFrame(pooled)
 
 
+def t2_firth(df: pd.DataFrame) -> pd.DataFrame:
+    """Deviation 1: same per-gene terms as t2(), fitted by Firth's penalized likelihood.
+    Primary for SOD1 and FUS (ML failed); comparison only for TARDBP and VCP."""
+    rows = []
+    for g in GENE_ORDER:
+        d = df[df.gene == g]
+        terms = ["plddt10"] + (["pfam_domain"] if d.pfam_domain.nunique() > 1 else [])
+        if g == "SOD1" and d.binding_site.nunique() > 1:
+            terms.append("binding_site")
+        X = np.c_[np.ones(len(d)), d[terms].to_numpy(float)]
+        for r in firth(X, d.case.to_numpy(float), ["Intercept"] + terms):
+            rows.append({"gene": g, "model": "case ~ " + " + ".join(terms) + " (Firth)", **r,
+                         "role": "primary" if g in ("SOD1", "FUS") else "comparison",
+                         "n_case": int(d.case.sum()), "n_pop": int((d.case == 0).sum())})
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- 7.3
 def mean_nn(pos: np.ndarray) -> float:
     pos = np.sort(pos)
@@ -236,6 +255,7 @@ def main() -> None:
     f1 = t1(df); f1.to_csv(RES / "T1_fisher_ordered.tsv", sep="\t", index=False)
     f2, f2p = t2(df); f2.to_csv(RES / "T2_logistic.tsv", sep="\t", index=False)
     f2p.to_csv(RES / "T2_pooled_lrt.tsv", sep="\t", index=False)
+    f2b = t2_firth(df); f2b.to_csv(RES / "T2b_firth.tsv", sep="\t", index=False)
     f3, hs = t3(df); f3.to_csv(RES / "T3_clustering.tsv", sep="\t", index=False)
     hs.to_csv(RES / "T3_hotspots.tsv", sep="\t", index=False)
     f4 = t4(df); f4.to_csv(RES / "T4_auc.tsv", sep="\t", index=False)
@@ -263,7 +283,7 @@ def main() -> None:
     pd.DataFrame(sens).to_csv(RES / "S_sensitivity.tsv", sep="\t", index=False)
 
     pd.set_option("display.width", 200)
-    for name, t in [("7.1", f1), ("7.2", f2), ("7.2 pooled", f2p), ("7.3", f3), ("hotspots", hs), ("7.4", f4),
+    for name, t in [("7.1", f1), ("7.2", f2), ("7.2 pooled", f2p), ("7.2 Firth", f2b), ("7.3", f3), ("hotspots", hs), ("7.4", f4),
                     ("sensitivity", pd.DataFrame(sens))]:
         print(f"\n== {name}\n" + t.round(4).to_string(index=False))
 
