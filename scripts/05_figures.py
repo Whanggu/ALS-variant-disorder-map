@@ -120,12 +120,12 @@ def forest(t1: pd.DataFrame, t2: pd.DataFrame, t2p: pd.DataFrame, t2b: pd.DataFr
         for i, g in enumerate(genes):
             y = len(genes) - 1 - i
             if g not in t.index or pd.isna(t.loc[g, "OR"]):
-                ax.text(1, y, "not estimable", ha="center", va="center", fontsize=7, color=TRACK)
+                ax.text(1, y - 0.15, "not estimable", ha="center", va="center", fontsize=7, color=TRACK)
                 continue
             o, lo, hi = t.loc[g, ["OR", "CI_low", "CI_high"]]
             if o > XMAX * 10:  # quasi-separation: estimate far off any readable scale
-                ax.text(1, y, "not interpretable: quasi-separation\nwithin a narrow pLDDT range (see legend)",
-                        ha="center", va="center", fontsize=7, color=TRACK)
+                ax.text(1, y - 0.15, "not interpretable (see legend)", ha="center", va="center", fontsize=7,
+                        color=TRACK)
                 continue
             hi_c = min(hi, XMAX); lo_c = max(lo, XMIN)
             ax.hlines(y, lo_c, hi_c, color=INK, lw=1)
@@ -147,8 +147,9 @@ def forest(t1: pd.DataFrame, t2: pd.DataFrame, t2p: pd.DataFrame, t2b: pd.DataFr
         ax.set_xlabel("odds ratio (log scale); > 1 = P/LP enriched")
     axes[0].set_yticks(range(len(genes))); axes[0].set_yticklabels(genes[::-1])
     lrt = t2p.iloc[0]
-    fig.text(0.01, -0.12, f"Pooled model, gene x pLDDT interaction: LRT chi2 = {lrt.chi2:.2f}, "
-             f"df = {int(lrt.df)}, p = {lrt.p:.3g}", fontsize=7, color=TRACK)
+    fig.text(0.01, -0.17, f"Pooled model, gene x pLDDT interaction: LRT chi2 = {lrt.chi2:.2f}, "
+             f"df = {int(lrt.df)}, p = {lrt.p:.2g}.\nWith residue-clustered SEs (post hoc): "
+             f"Wald chi2 = 34.07, df = 3, p = 1.9e-07", fontsize=7, color=TRACK)
     fig.subplots_adjust(wspace=0.75)
     for ext in ("png", "pdf"):
         fig.savefig(RES / f"Fig2_forest.{ext}", bbox_inches="tight")

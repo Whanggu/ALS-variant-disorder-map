@@ -61,6 +61,8 @@ def fisher(d, feature="ordered"):
 def per_gene_slope(d, g):
     """OR per 10 pLDDT, Firth for SOD1 and FUS (as deviation 1), ML otherwise."""
     terms = ["plddt10"] + (["pfam_domain"] if d.pfam_domain.nunique() > 1 else [])
+    if g == "SOD1" and "binding_site" in d and d.binding_site.nunique() > 1:
+        terms.append("binding_site")   # as in the prespecified SOD1 model (04_tests.py)
     if g in ("SOD1", "FUS"):
         X = np.column_stack([np.ones(len(d))] + [d[t].to_numpy(float) for t in terms])
         r = [x for x in firth(X, d.case.to_numpy(float), ["Intercept"] + terms) if x["term"] == "plddt10"][0]
@@ -74,7 +76,7 @@ def per_gene_slope(d, g):
 def residue_level(df):
     """One row per gene-residue with >= 1 variant; case = residue carries >= 1 P/LP variant."""
     keep = ["gene", "protein_pos", "plddt", "plddt10", "ordered", "pfam_domain", "globplot_weak_linkage",
-            "iupred3_long", "disorder_af"]
+            "iupred3_long", "disorder_af", "binding_site"]
     r = df.groupby(["gene", "protein_pos"], observed=True).agg(case=("case", "max")).reset_index()
     feats = df[keep].drop_duplicates(["gene", "protein_pos"])
     r = r.merge(feats, on=["gene", "protein_pos"])
@@ -308,10 +310,43 @@ def r4b(df):
     return t.reindex(columns=GENE_ORDER + ["all"]).reset_index()
 
 
+# ---------------------------------------------------------------- R7 other checks
+def r7(df):
+    from scipy.optimize import minimize
+    rows = []
+    d = df[df.variant_id != "1-11022444-C-G"].copy()   # population TARDBP N345K (same substitution as a P/LP variant)
+    lr_, k, p = lrt(logit("case ~ C(gene) * plddt10 + pfam_domain", d), logit("case ~ C(gene) + plddt10 + pfam_domain", d))
+    rows.append(dict(analysis="pooled gene x pLDDT LRT, population N345K variant removed", n=len(d), estimate=lr_, df=k, p=p))
+    t = d[d.gene == "TARDBP"]
+    f = fisher(t, "ordered"); rows.append(dict(analysis="TARDBP Fisher OR (pLDDT >= 70), N345K removed", n=len(t),
+                                              estimate=f["OR"], CI_low=f["CI_low"], CI_high=f["CI_high"], p=f["p"]))
+    sl = per_gene_slope(t, "TARDBP"); rows.append(dict(analysis="TARDBP ML OR per 10 pLDDT, N345K removed", n=len(t),
+                                                         estimate=sl["OR"], CI_low=sl["CI_low"], CI_high=sl["CI_high"], p=sl["p"]))
+    v = residue_level(df); v = v[v.gene == "VCP"]; f = fisher(v, "ordered")
+    rows.append(dict(analysis="VCP residue-level Fisher OR (pLDDT >= 70); p Bonferroni x4", n=len(v), estimate=f["OR"],
+                     CI_low=f["CI_low"], CI_high=f["CI_high"], p=min(1, 4 * f["p"])))
+    # Firth implementation check: project code vs direct maximisation of the penalized log-likelihood
+    from _firth import _fit
+
+    def pen_nll(b, X, y):
+        eta = X @ b; w = 1 / (1 + np.exp(-eta)); w = w * (1 - w)
+        return -(np.sum(y * eta - np.logaddexp(0, eta)) + 0.5 * np.linalg.slogdet(X.T @ (X * w[:, None]))[1])
+    for g, terms in (("SOD1", ["plddt10", "pfam_domain", "binding_site"]), ("FUS", ["plddt10", "pfam_domain"])):
+        x = df[df.gene == g]
+        X = np.column_stack([np.ones(len(x))] + [x[c].to_numpy(float) for c in terms]); y = x.case.to_numpy(float)
+        b, _ = _fit(X, y)
+        r = minimize(pen_nll, np.zeros(X.shape[1]), args=(X, y), method="Nelder-Mead",
+                     options={"xatol": 1e-8, "fatol": 1e-12, "maxiter": 200000, "maxfev": 200000})
+        r = minimize(pen_nll, r.x, args=(X, y), method="BFGS", options={"gtol": 1e-10})
+        rows.append(dict(analysis=f"Firth check {g}: max |coef difference| project vs scipy", n=len(x),
+                         estimate=float(np.max(np.abs(b - r.x)))))
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     df = t04.load()
     for name, fn in (("R1_residue_level", r1), ("R2_pooled_models", r2), ("R3_auc_stratified", r3),
-                     ("R4_als_condition", r4), ("R4b_condition_categories", r4b), ("R5_hotspots_fwer", r5), ("R6_fus_without_nls", r6)):
+                     ("R4_als_condition", r4), ("R4b_condition_categories", r4b), ("R5_hotspots_fwer", r5), ("R6_fus_without_nls", r6), ("R7_other_checks", r7)):
         out = fn(df)
         out.to_csv(RES / f"{name}.tsv", sep="\t", index=False)
         print(f"== {name}"); print(out.to_string(index=False, max_colwidth=60))
