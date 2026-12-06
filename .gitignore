@@ -1,0 +1,14 @@
+data/raw/*
+!data/raw/.gitkeep
+results/*
+!results/.gitkeep
+manuscript/*
+!manuscript/.gitkeep
+Sub_*/
+*.vcf
+*.vcf.gz
+*.bgz
+*.tbi
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

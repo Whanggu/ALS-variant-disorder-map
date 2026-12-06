@@ -1,0 +1,7 @@
+# Pin exact versions (pip freeze) before the first release.
+numpy
+pandas
+scipy
+statsmodels
+matplotlib
+requests

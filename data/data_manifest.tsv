@@ -1,0 +1,2 @@
+file	source	release_or_version	downloaded	url_or_query	sha256	notes
+data/feasibility_clinvar_constraint_2026-12-06.csv	gnomAD r4 browser API (ClinVar copy; gene constraint)	ClinVar 2026-10-11; gnomAD r4	2026-12-06	gnomAD GraphQL API	1e8dd7602dfb810d7714c3078bdc6ce8b82e46fc0104833dd9543e7ea6fa8377	Feasibility counts, 4 genes
